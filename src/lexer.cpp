@@ -1,4 +1,6 @@
 #include "lexer.h"
+#include <cctype>
+#include <string>
 
 Lexer::Lexer(const std::string& source):source(source){
 
