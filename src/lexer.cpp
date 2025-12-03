@@ -15,10 +15,22 @@ Token Lexer::nextToken(){
     }
     char c = advance();
 
-    if(c == 'p'){
+    if(isalpha(c)){
         return identifierToken();
     }
-    return Token(TokenType::UNKNOWN, std::string(1,c), line, 0);
+
+    switch(c){
+        case '{': return Token(TokenType::LBRACE, "{", line, static_cast<int>(start));
+        case '}': return Token(TokenType::RBRACE, "}", line, static_cast<int>(start));
+        case ';': return Token(TokenType::SEMICOLON, ";", line, static_cast<int>(start));
+        case 'x': return Token(TokenType::SYMBOL_X, "x", line, static_cast<int>(start));
+    }
+
+    if(isdigit(c)){
+        return numberLiteral();
+    }
+
+    return Token(TokenType::UNKNOWN, std::string(1,c), line, static_cast<int>(start));
 }
 
 char Lexer::advance(){
@@ -50,14 +62,22 @@ void Lexer::skipWhitespace(){
 
 Token Lexer::identifierToken(){
     //for scanning until non-letter or digit is encountered
-    while(!isAtEnd() && isalpha(peek()) || isdigit(peek())) {
+    while(!isAtEnd() && (isalpha(peek()) || isdigit(peek()))) {
         advance();
     }
 
     
     std::string text = source.substr(start, current - start); 
     if(text == "pattern"){
-        return Token(TokenType::KW_PATTERN, text, line, start);
+        return Token(TokenType::KW_PATTERN, text, line, static_cast<int>(start));
     }
     return Token(TokenType::IDENT, text, line, start);
+}
+
+Token Lexer::numberLiteral(){
+    while (!isAtEnd() && isdigit(peek())) {
+        advance();
+    }
+    std::string text = source.substr(start, current - start);
+    return Token(TokenType::INT_LITERAL, text, line, static_cast<int>(start));
 }
