@@ -1,5 +1,7 @@
 #include "lexer.h"
 #include <iostream>
+#include <fstream>
+#include <sstream>
 
 std::string readFile(const std::string& path);
 
@@ -22,5 +24,13 @@ int main(int argc, char* argv[]){
 }
 
 std::string readFile(const std::string& path){
-    return "pattern grid{";
+    std::ifstream file(path);
+    if(!file.is_open()){
+        std::cerr << "Could not open file: " << path << "\n";
+        exit(1);
+    }
+
+    std::stringstream buffer;
+    buffer << file.rdbuf();
+    return buffer.str();
 }
