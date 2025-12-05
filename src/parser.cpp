@@ -32,9 +32,25 @@ std::vector<std::unique_ptr<Stmt>> Parser::parse(){
     return statements;                                                   
 }
 
-std::unique_ptr<PatternDef> Parser::patternDecl(){
-    return nullptr;
+std::unique_ptr<PatternDef> Parser::patternDecl(){                          // patternDecl -> "pattern" IDENT  "{"  sizeStmt "}"
+    consume(TokenType::KW_PATTERN, "Expected 'pattern' at start of pattern declaration");
+
+    if(current.type != TokenType::IDENT){
+        throw std::runtime_error("Expected pattern name after 'pattern'.");
+    }
+    std::string name = current.lexeme;
+    advance();                                      //consume IDENT
+
+    consume(TokenType::LBRACE, "Expected '{' after pattern name.");
+
+    std::vector<std::unique_ptr<Stmt>> body;
+    body.push_back(sizeStmt());                                             //for now, exactly one line statement
+    
+    consume(TokenType::RBRACE, "Expected '}' after pattern body.");
+
+    return std::make_unique<PatternDef>(std::move(name), std::move(body));
 }
+
 
 std::unique_ptr<SizeStmt> Parser::sizeStmt(){                               // sizeStmt -> "size" INT_LITERAL "x" INT_LITERAL ";"
     consume(TokenType::KW_SIZE, "Expected 'size' at start of size statement.");
