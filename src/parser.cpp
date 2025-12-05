@@ -36,6 +36,24 @@ std::unique_ptr<PatternDef> Parser::patternDecl(){
     return nullptr;
 }
 
-std::unique_ptr<SizeStmt> Parser::sizeStmt(){
-    return nullptr;
+std::unique_ptr<SizeStmt> Parser::sizeStmt(){                               // sizeStmt -> "size" INT_LITERAL "x" INT_LITERAL ";"
+    consume(TokenType::KW_SIZE, "Expected 'size' at start of size statement.");
+
+    if(current.type != TokenType::INT_LITERAL){                             //just considering for int_literal token right now
+        throw std::runtime_error("Expected width after 'size'.");
+    }
+    int width = std::stoi(current.lexeme);
+    advance();
+
+    consume(TokenType::SYMBOL_X, "Expected 'x' between width and height.");
+
+    if(current.type != TokenType::INT_LITERAL){
+        throw std::runtime_error("Expected height after 'size'.");
+    }
+    int height = std::stoi(current.lexeme);
+    advance();
+
+    consume(TokenType::SEMICOLON, "Expected ';' after size statement.");
+
+    return std::make_unique<SizeStmt>(width, height);
 }
