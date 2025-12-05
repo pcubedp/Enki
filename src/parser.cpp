@@ -29,8 +29,12 @@ void Parser::consume(TokenType type, const std::string& message){
 std::vector<std::unique_ptr<Stmt>> Parser::parse(){
     std::vector<std::unique_ptr<Stmt>> statements;                          //Could have returned a single PatternDef, but using a vector
                                                                             //here provides me the support for multiple constructs later at once.
+    while(current.type != TokenType::END_OF_FILE){
+        statements.push_back(patternDecl());
+    }
     return statements;                                                   
 }
+
 
 std::unique_ptr<PatternDef> Parser::patternDecl(){                          // patternDecl -> "pattern" IDENT  "{"  sizeStmt "}"
     consume(TokenType::KW_PATTERN, "Expected 'pattern' at start of pattern declaration");
