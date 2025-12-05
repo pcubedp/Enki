@@ -4,7 +4,7 @@
 #include <vector>
 
 struct Stmt{                        //base class for statements + virtual destructor for safe deletion, pointers are wild, had quite a journey learning this
-    virtual ~Stmt() = default;
+    virtual ~Stmt() = default;      // I believe LLVM guide explained this really well
 };
 
                                     //going for a style like: pattern grid{...}
