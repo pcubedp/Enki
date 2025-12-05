@@ -1,4 +1,5 @@
 #include "lexer.h"
+#include "parser.h"
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -13,12 +14,11 @@ int main(int argc, char* argv[]){                              //only accepting 
 
     std::string source = readFile(argv[1]);                    
     Lexer lexer(source);
+    Parser parser(lexer);
 
-    Token token;
-    do{
-        token = lexer.nextToken();
-        token.print();
-    }while (token.type != TokenType::END_OF_FILE);
+    auto statements = parser.parse();
+
+    std::cout << "Parsed: " << statements.size() << "top-level statements\n";
 
     return 0;
 }

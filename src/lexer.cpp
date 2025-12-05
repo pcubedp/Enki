@@ -23,7 +23,6 @@ Token Lexer::nextToken(){                                               //overal
         case '{': return Token(TokenType::LBRACE, "{", line, static_cast<int>(start));
         case '}': return Token(TokenType::RBRACE, "}", line, static_cast<int>(start));
         case ';': return Token(TokenType::SEMICOLON, ";", line, static_cast<int>(start));
-        case 'x': return Token(TokenType::SYMBOL_X, "x", line, static_cast<int>(start));
     }
 
     if(isdigit(c)){
@@ -67,12 +66,15 @@ Token Lexer::identifierToken(){
         advance();
     }
 
-    
     std::string text = source.substr(start, current - start); 
-    if(text == "pattern"){
-        return Token(TokenType::KW_PATTERN, text, line, static_cast<int>(start));
-    }
-    return Token(TokenType::IDENT, text, line, start);
+
+    TokenType type = TokenType::IDENT;
+
+    if(text == "pattern")   type = TokenType::KW_PATTERN;
+    else if(text == "size") type = TokenType::KW_SIZE;
+    else if(text == "x")    type = TokenType::SYMBOL_X;
+
+    return Token(type, text, line, start);
 }
 
 Token Lexer::numberLiteral(){

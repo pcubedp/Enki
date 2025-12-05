@@ -9,6 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable (enki
     src/main.cpp
     src/lexer.cpp
+    src/parser.cpp
 )
 
 target_include_directories(enki PRIVATE include)

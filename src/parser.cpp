@@ -7,6 +7,7 @@ Parser::Parser(Lexer& lexer)
 
 void Parser::advance() {
     current = lexer.nextToken();
+    current.print(); 
 }
 
 bool Parser::match(TokenType type){                                         //WE have advance() which is basically peek + current++,  this current is 
