@@ -5,13 +5,13 @@
 
 std::string readFile(const std::string& path);
 
-int main(int argc, char* argv[]){
-    if(argc != 2){
+int main(int argc, char* argv[]){                              //only accepting 1 source file to read currently, let's see if I explore multi-file stuff later
+    if(argc != 2){                                             //No REPL either for now :')
         std::cerr << "Usage: enki <script>\n";
         return 1;
     }
 
-    std::string source = readFile(argv[1]);
+    std::string source = readFile(argv[1]);                    
     Lexer lexer(source);
 
     Token token;
@@ -24,7 +24,7 @@ int main(int argc, char* argv[]){
 }
 
 std::string readFile(const std::string& path){
-    std::ifstream file(path);
+    std::ifstream file(path);                                  //when file goes out of scope, it auto‑closes, and in case of failure there is cerr
     if(!file.is_open()){
         std::cerr << "Could not open file: " << path << "\n";
         exit(1);

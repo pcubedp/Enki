@@ -2,18 +2,18 @@
 #include <cctype>
 #include <string>
 
-Lexer::Lexer(const std::string& source):source(source){
+Lexer::Lexer(const std::string& source):source(source){                 //all conversion for readable format gets done in main, so lexer directly gets the lexer readable string
 
 }
 
-Token Lexer::nextToken(){
-    skipWhitespace();
-    start = current;
+Token Lexer::nextToken(){                                               //overall using index based scanning rather than pointer based, 
+    skipWhitespace();                                                   //just more comfortable with that right now(thanks to crafting interpreters :D), will rationale later on both options
+    start = current;                                                    //gotta get this running first
 
     if(isAtEnd()){
-        return Token(TokenType::END_OF_FILE, "", line, 0);
+        return Token(TokenType::END_OF_FILE, "", line, 0);                 
     }
-    char c = advance();
+    char c = advance();                                                 //return current char (store in c for tokenizing) and current++
 
     if(isalpha(c)){
         return identifierToken();
@@ -27,7 +27,7 @@ Token Lexer::nextToken(){
     }
 
     if(isdigit(c)){
-        return numberLiteral();
+        return numberLiteral();                                         
     }
 
     return Token(TokenType::UNKNOWN, std::string(1,c), line, static_cast<int>(start));
@@ -61,8 +61,9 @@ void Lexer::skipWhitespace(){
 }
 
 Token Lexer::identifierToken(){
-    //for scanning until non-letter or digit is encountered
-    while(!isAtEnd() && (isalpha(peek()) || isdigit(peek()))) {
+                                                                        //for scanning until non-letter or digit is encountered
+                                                                        //or ofcourse if EOF
+    while(!isAtEnd() && (isalpha(peek()) || isdigit(peek()))) {         
         advance();
     }
 
