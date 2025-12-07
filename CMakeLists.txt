@@ -10,6 +10,7 @@ add_executable (enki
     src/main.cpp
     src/lexer.cpp
     src/parser.cpp
+    src/grid_builder.cpp
 )
 
 target_include_directories(enki PRIVATE include)
